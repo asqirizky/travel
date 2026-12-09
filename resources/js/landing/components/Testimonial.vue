@@ -1,12 +1,14 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from "vue";
 
+const sectionRef = ref(null);
 const parallaxBg = ref(null);
-let handleScroll;
+let rafId = null;
 
 onMounted(() => {
   // Load Script Elfsight secara dinamis
   const scriptId = 'elfsight-platform-script';
+
   if (!document.getElementById(scriptId)) {
     const script = document.createElement('script');
     script.id = scriptId;
@@ -15,28 +17,47 @@ onMounted(() => {
     document.body.appendChild(script);
   }
 
-  // Handle Efek Parallax Background
-  handleScroll = () => {
-    if (parallaxBg.value) {
-      const rect = parallaxBg.value.getBoundingClientRect();
-      const speed = 0.3;
-      parallaxBg.value.style.transform = `translateY(${rect.top * speed}px)`;
+  // Handle Efek Parallax Background yang sinkron & bebas celah
+  const updateParallax = () => {
+    if (sectionRef.value && parallaxBg.value) {
+      const rect = sectionRef.value.getBoundingClientRect();
+      const windowHeight = window.innerHeight;
+
+      // Hitung progres section saat melintasi viewport (-1 sampai 1)
+      const progress = (rect.top + rect.height / 2 - windowHeight / 2) / windowHeight;
+      const offset = Math.max(-60, Math.min(60, progress * 90));
+
+      parallaxBg.value.style.transform = `translate3d(0, ${offset}px, 0) scale(1.18)`;
+    }
+
+    rafId = null;
+  };
+
+  const handleScroll = () => {
+    if (!rafId) {
+      rafId = requestAnimationFrame(updateParallax);
     }
   };
-  window.addEventListener('scroll', handleScroll);
-});
 
-onUnmounted(() => {
-  if (handleScroll) {
+  updateParallax();
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  window.addEventListener('resize', handleScroll, { passive: true });
+
+  onUnmounted(() => {
     window.removeEventListener('scroll', handleScroll);
-  }
+    window.removeEventListener('resize', handleScroll);
+    
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+    } 
+  });
 });
 </script>
 
 <template>
-  <section class="testimonial">
+  <section class="testimonial" ref="sectionRef">
     <div class="parallax-bg" ref="parallaxBg"></div>
-    <div class="overlay"></div>
+    <div class="edge-fade"></div>
 
     <div class="container">
       <div class="content">
@@ -69,22 +90,29 @@ onUnmounted(() => {
   min-height: 60vh;
   display: flex;
   align-items: center;
+  background-color: #0d0d12;
 }
 
 .parallax-bg {
   position: absolute;
-  inset: -20% 0;
+  inset: 0;
   background:
-    linear-gradient(135deg, rgba(10, 10, 20, 0.4) 0%, rgba(20, 15, 40, 0.6) 100%),
+    linear-gradient(135deg, rgba(10, 10, 20, 0.55) 0%, rgba(13, 13, 18, 0.85) 100%),
     url('https://images.unsplash.com/photo-1703769605297-cc74106244d9?q=80&w=884') center / cover no-repeat;
+  transform: translate3d(0, 0, 0) scale(1.18);
+  transform-origin: center center;
   will-change: transform;
   z-index: 0;
 }
 
-.overlay {
+/* Vignette & transisi halus yang tetap diam di atas section */
+.edge-fade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(13, 13, 18, 0.3) 0%, rgba(13, 13, 18, 0.85) 100%);
+  background:
+    linear-gradient(to bottom, #0d0d12 0%, transparent 14%, transparent 86%, #0d0d12 100%),
+    radial-gradient(circle at 70% 50%, transparent 35%, rgba(13, 13, 18, 0.75) 100%);
+  pointer-events: none;
   z-index: 1;
 }
 
@@ -129,13 +157,13 @@ onUnmounted(() => {
 }
 
 .elfsight-container {
-  background: rgba(24, 24, 27, 0.4);
+  background: rgba(24, 24, 27, 0.55);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 20px;
   padding: 10px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
 }
 
 @media (max-width: 960px) {

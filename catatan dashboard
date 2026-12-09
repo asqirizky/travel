@@ -1,0 +1,36 @@
+🗂️ Peta File Dashboard & Sidebar
+A. Navigasi Sidebar (yang sudah kita bahas)
+
+resources/js/components/AppSidebar.vue — Otak navigasi. Mendefinisikan array menu (adminNavItems, footerNavItems), mengecek role user, dan menyusun struktur Sidebar (Header/Content/Footer). Kalau mau tambah/hapus menu atau ubah href, buka ini.
+
+resources/js/components/NavMain.vue — Tangan perender menu utama. Menerima items dan merender tombol satu per satu. Kalau mau ubah desain tombol menu, ikon, spacing, hover, state aktif, buka ini.
+
+resources/js/components/NavFooter.vue — Perender menu footer. Sama seperti NavMain tapi untuk item footer (Repository, Documentation). Kalau mau ubah desain link footer, buka ini.
+
+resources/js/components/NavUser.vue — Kartu user di pojok bawah. Menampilkan avatar, nama, dan dropdown user. Kalau mau ubah tampilan kartu user, buka ini.
+
+B. Komponen UI Sidebar (shadcn-vue, jarang perlu disentuh)
+
+resources/js/components/ui/sidebar/ — Kumpulan komponen dasar sidebar (Sidebar.vue, SidebarMenuButton.vue, SidebarMenuItem.vue, dll). Ini "mesin" styling bawaan. Jangan diubah kecuali terpaksa; cukup pakai lewat class di NavMain/AppSidebar.
+
+resources/js/composables/useCurrentUrl.ts — Logika deteksi URL aktif. Menentukan menu mana yang is-active. Jangan diubah; cukup dipakai.
+
+C. Tipe & Data Navigasi
+
+resources/js/types/navigation.ts — Definisi tipe NavItem. Kalau nanti mau tambah field baru (misal badge), buka ini.
+
+resources/js/types/index.ts — Re-export semua tipe. Biasanya tidak perlu disentuh.
+
+D. Layout & Halaman Dashboard
+
+resources/js/layouts/AppLayout.vue (atau AppSidebarLayout.vue) — Kerangka halaman. Menggabungkan sidebar + konten. Kalau mau ubah posisi sidebar, header, atau wrapper konten, buka ini.
+
+resources/js/pages/Dashboard.vue — Isi halaman dashboard. Kalau mau ubah konten utama dashboard (card, statistik, widget), buka ini.
+
+E. Tema Global (warna, radius, font)
+
+resources/css/app.css — Variabel tema Tailwind v4. Kalau mau ubah palet warna, radius, atau font global, buka ini.
+
+F. Rute Backend (kalau mau tambah data ke dashboard)
+
+routes/web.php + app/Http/Controllers/... — Sumber data. Kalau dashboard butuh data baru dari server, buka controller yang menangani route dashboard, lalu kirim sebagai props Inertia.

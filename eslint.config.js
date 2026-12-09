@@ -58,6 +58,7 @@ export default defineConfigWithVueTs(
                 'error',
                 'prefer-top-level',
             ],
+            "vue/block-lang": "off",
         },
     },
     {

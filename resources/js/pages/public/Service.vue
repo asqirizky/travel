@@ -62,26 +62,26 @@ const services = [
     },
 ];
 
-const steps = [
-    {
-        number: '01',
-        title: 'Tell us your plan',
-        description:
-            'Share your dates, the places you dream about, and your budget. A short message is enough to start.',
-    },
-    {
-        number: '02',
-        title: 'We shape the journey',
-        description:
-            'Our local team designs the route, books the details, and sends you an itinerary you can adjust freely.',
-    },
-    {
-        number: '03',
-        title: 'Travel with ease',
-        description:
-            'Guides, transport, and stays are ready when you land. You only need to be present and enjoy it.',
-    },
-];
+// const steps = [
+//     {
+//         number: '01',
+//         title: 'Tell us your plan',
+//         description:
+//             'Share your dates, the places you dream about, and your budget. A short message is enough to start.',
+//     },
+//     {
+//         number: '02',
+//         title: 'We shape the journey',
+//         description:
+//             'Our local team designs the route, books the details, and sends you an itinerary you can adjust freely.',
+//     },
+//     {
+//         number: '03',
+//         title: 'Travel with ease',
+//         description:
+//             'Guides, transport, and stays are ready when you land. You only need to be present and enjoy it.',
+//     },
+// ];
 
 onMounted(() => {
     handleScroll = () => {
@@ -127,36 +127,36 @@ onUnmounted(() => {
 
 <template>
     <section ref="pageRef" class="svc">
-        <div class="svc-hero">
-            <div ref="parallaxBg" class="svc-hero-bg"></div>
-            <div class="svc-hero-overlay"></div>
+       <div class="svc-hero">
+    <div class="svc-hero-bg"></div>
+    <div class="svc-hero-overlay"></div>
 
-            <div class="svc-hero-inner">
-                <span class="svc-eyebrow">
-                    <span class="svc-dot"></span>
-                    Our Services
-                </span>
-                <h1 class="svc-hero-title">
-                    Everything you need<br />
-                    <span>for the journey.</span>
-                </h1>
-                <p class="svc-hero-desc">
-                    From curated tour packages to personal itineraries, we take
-                    care of the details so you can focus on the places, the
-                    people, and the moments in between.
-                </p>
+    <div class="svc-hero-inner">
+        <span class="svc-eyebrow">
+            <span class="svc-dot"></span>
+            Our Services
+        </span>
+        <h1 class="svc-hero-title">
+            Everything you need<br />
+            <span>for the journey.</span>
+        </h1>
+        <p class="svc-hero-desc">
+            From curated tour packages to personal itineraries, we take care of
+            the details so you can focus on the places, the people, and the
+            moments in between.
+        </p>
 
-                <div class="svc-actions">
-                    <Link :href="contactUrl" class="svc-btn svc-btn-primary">
-                        Plan your trip
-                        <ArrowRight :size="16" :stroke-width="2" />
-                    </Link>
-                    <Link :href="aboutUrl" class="svc-btn svc-btn-ghost">
-                        Our story
-                    </Link>
-                </div>
-            </div>
+        <div class="svc-actions">
+            <Link :href="contactUrl" class="svc-btn svc-btn-primary">
+                Plan your trip
+                <ArrowRight :size="16" :stroke-width="2" />
+            </Link>
+            <Link :href="aboutUrl" class="svc-btn svc-btn-ghost">
+                Our story
+            </Link>
         </div>
+    </div>
+</div>
 
         <div class="svc-body">
             <section class="svc-intro" data-reveal>
@@ -264,45 +264,36 @@ onUnmounted(() => {
     background: #f8fafc;
     overflow: hidden;
 }
-
 .svc-hero {
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 82vh;
-    padding: 160px 20px 140px;
+    min-height: 75vh;
+    padding: 100px 20px 100px;
     overflow: hidden;
 }
 
 .svc-hero-bg {
     position: absolute;
-    inset: -18% 0;
-    background: url('/destinations/red-island-NuRQDIFp.jpg') center / cover
+    inset: 0;
+    background: url('/landing_hero/pantai2.jpg') center bottom / cover
         no-repeat;
-    will-change: transform;
     z-index: 0;
 }
 
 .svc-hero-overlay {
     position: absolute;
     inset: 0;
-    background:
-        /* radial-gradient(
-            ellipse at 50% 36%,
-            rgba(228, 228, 228, 0.28) 0%,
-            rgba(2, 6, 23, 0.58) 78%
-        ), */
-        linear-gradient(
-            to bottom,
-            rgba(2, 6, 23, 0.5) 0%,
-            rgba(2, 6, 23, 0.56) 45%,
-            rgba(15, 23, 42, 0.88) 82%,
-            #1b1b1b 100%
-        );
+    background: linear-gradient(
+        to bottom,
+        rgba(2, 6, 23, 0.52) 0%,
+        rgba(2, 6, 23, 0.42) 55%,
+        rgba(2, 6, 23, 0.1) 85%,
+        transparent 100%
+    );
     z-index: 1;
 }
-
 .svc-hero-inner {
     position: relative;
     z-index: 2;

@@ -1,24 +1,3 @@
-<template>
-    <section class="about">
-        <div class="parallax-bg" ref="parallaxBg"></div>
-        <div class="overlay"></div>
-
-        <div class="hero-content">
-            <span class="badge">About Us</span>
-            <h2 class="hero-title">
-                Explore the Beauty of<br />Indonesia With Us
-            </h2>
-            <p class="hero-desc">
-                This website is an Indonesian travel guide platform that
-                provides information on the best destinations, travel packages,
-                and vacation inspiration. From Sabang to Merauke, we're here to
-                help you discover unforgettable experiences in every corner of
-                the archipelago.
-            </p>
-        </div>
-    </section>
-</template>
-
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue';
 
@@ -47,6 +26,28 @@ onUnmounted(() => {
     }
 });
 </script>
+<template>
+    <section class="about">
+        <div class="hero-bg"></div>
+        <div class="overlay"></div>
+
+        <div class="hero-content">
+            <span class="badge">About Us</span>
+            <h2 class="hero-title">
+                Explore the Beauty of<br />Indonesia With Us
+            </h2>
+            <p class="hero-desc">
+                This website is an Indonesian travel guide platform that
+                provides information on the best destinations, travel packages,
+                and vacation inspiration. From Sabang to Merauke, we're here to
+                help you discover unforgettable experiences in every corner of
+                the archipelago.
+            </p>
+        </div>
+    </section>
+</template>
+
+<script setup lang="ts"></script>
 
 <style scoped>
 .about {
@@ -60,12 +61,11 @@ onUnmounted(() => {
     padding: 140px 20px 100px;
 }
 
-.parallax-bg {
+.hero-bg {
     position: absolute;
-    inset: -20% 0;
+    inset: 0;
     background: url('https://images.unsplash.com/photo-1615104168825-3d6391ccc228?q=80&w=870')
-        center / cover no-repeat;
-    will-change: transform;
+        center bottom / cover no-repeat;
     z-index: 0;
 }
 
@@ -73,16 +73,26 @@ onUnmounted(() => {
     position: absolute;
     inset: 0;
     background:
+        /* Hitam di bagian bawah, memudar ke atas dengan lengkungan elips */
         radial-gradient(
-            ellipse at 50% 30%,
-            #e1eaff59 0%,
-            rgba(172, 170, 170, 0.096) 70%
+            ellipse 130% 42% at 50% 100%,
+            rgba(2, 6, 23, 0.96) 0%,
+            /* rgba(2, 6, 23, 0.78) 52%, */
+            rgba(2, 6, 23, 0.25) 82%,
+            transparent 100%
         ),
+        /* Cahaya lembut di area atas */
+        /* radial-gradient(
+            ellipse at 50% 30%,
+            rgba(225, 234, 255, 0.35) 0%,
+            rgba(172, 170, 170, 0.096) 70%
+        ), */
+        /* Nuansa gelap atas tetap terjaga */
         linear-gradient(
             to bottom,
             rgba(2, 6, 23, 0.55) 0%,
-            rgba(2, 6, 23, 0.9) 65%,
-            #020617 100%
+            rgba(2, 6, 23, 0.35) 55%,
+            rgba(2, 6, 23, 0.2) 100%
         );
     z-index: 1;
 }
@@ -125,6 +135,7 @@ onUnmounted(() => {
     max-width: 580px;
     margin: 0 auto;
 }
+
 @media (max-width: 900px) {
     .hero-title {
         font-size: 2.4em;

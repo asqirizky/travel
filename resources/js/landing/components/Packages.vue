@@ -123,7 +123,9 @@ withDefaults(
 const track = ref<HTMLElement | null>(null);
 
 function scroll(dir: number) {
-    if (!track.value) return;
+    if (!track.value) {
+return;
+}
 
     const cardElement = track.value.querySelector(
         '.card',

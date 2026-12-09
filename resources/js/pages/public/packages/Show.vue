@@ -28,6 +28,7 @@ const participantCount = ref(1);
 const sendToWhatsApp = () => {
     if (!customerName.value || !travelDate.value) {
         alert('Mohon isi nama dan tanggal keberangkatan.');
+
         return;
     }
 
